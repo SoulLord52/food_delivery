@@ -181,7 +181,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 } else if (snap.hasData) {
                   final foods = snap.data!;
                   return SizedBox(
-                    height: 270,
+                    height: 300,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
                       shrinkWrap: true,
@@ -195,17 +195,21 @@ class _HomeScreenState extends State<HomeScreen> {
                             children: [
                               Expanded(
                                 flex: 7,
-                                child: Image.network(
-                                  food.image,
-                                  width: double.infinity,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    printError('Image error: $error');
-                                    return Container(
-                                      color: Colors.grey,
-                                      child: Icon(Icons.error),
-                                    );
-                                  },
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(20),
+                                  child: Image.network(
+                                    food.image,
+                                    width: double.infinity,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      printError('Image error: $error');
+                                      return Container(
+                                        width: double.infinity,
+                                        color: Colors.grey,
+                                        child: Icon(Icons.error),
+                                      );
+                                    },
+                                  ),
                                 ),
                               ),
                               Expanded(
@@ -219,31 +223,33 @@ class _HomeScreenState extends State<HomeScreen> {
                                         radius: 25,
                                       ),
                                       SizedBox(width: 10,),
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        mainAxisAlignment: MainAxisAlignment.start,
-                                        children: [
-                                          SizedBox(height: 10,),
-                                          Text(
-                                            food.title,
-                                            style: GoogleFonts.workSans(
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.black,
-                                              fontSize: 16,
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          children: [
+                                            SizedBox(height: 5,),
+                                            Text(
+                                              food.title,
+                                              style: GoogleFonts.workSans(
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors.black,
+                                                fontSize: 16,
+                                              ),
+                                              softWrap: true,
+                                              maxLines: null,
+                                              overflow: TextOverflow.visible,
                                             ),
-                                            softWrap: true,
-                                            maxLines: null,
-                                            overflow: TextOverflow.visible,
-                                          ),
-                                          Text(
-                                            food.difficulty,
-                                            style: GoogleFonts.acme(
-                                              fontSize: 16,
-                                              color: Colors.grey,
+                                            Text(
+                                              food.difficulty,
+                                              style: GoogleFonts.acme(
+                                                fontSize: 16,
+                                                color: Colors.grey,
+                                              ),
                                             ),
-                                          ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
                                     ],
                                   ),
